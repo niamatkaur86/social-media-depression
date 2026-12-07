@@ -10,27 +10,27 @@ cyberbullied,YRBS 2023,q25,Electronically bullied in past 12 months,1 = yes; 2 =
 weight,YRBS 2023,weight,Survey weight,positive number,kept as is,confirmed
 age_group,HINTS 6 2022,none,Set by dataset,none,adult for every row,confirmed
 age,HINTS 6 2022,age,What is your age?,years; negative codes are missing,kept as is; negative codes set to blank,confirmed
-sex,HINTS 6 2022,to look up,Sex,to look up,not yet included,to do
-frequent_social,HINTS 6 2022,socmed_visited,In the last 12 months how often did you visit a social media site?,1 to 5; 1 assumed to be almost every day,1 if socmed_visited is 1; else 0,confirm labels in codebook
-depressed,HINTS 6 2022,little interest and hopeless,Over the past 2 weeks how often bothered by little interest; feeling down or hopeless,1 to 4; 1 = nearly every day; 4 = not at all,each item flipped to 0-3 (4 minus code); summed; 1 if total is 3 or higher,confirm labels in codebook
+sex,HINTS 6 2022,birthgender,On your original birth certificate were you listed as male or female?,1 = male; 2 = female,1 to male; 2 to female; blank if missing,confirmed
+frequent_social,HINTS 6 2022,socmed_visited,In the last 12 months how often did you visit a social media site?,1 = almost every day; 2 = at least once a week; 3 = a few times a month; 4 = less than once a month; 5 = never,1 if socmed_visited is 1; else 0,confirmed
+depressed,HINTS 6 2022,littleinterest and hopeless,Over the past 2 weeks how often bothered by little interest; feeling down or hopeless,1 = nearly every day; 2 = more than half the days; 3 = several days; 4 = not at all,each item flipped to 0-3 (4 minus code); summed; 1 if total is 3 or higher,confirmed
 enough_sleep,HINTS 6 2022,averagesleepnight,Average hours of sleep per night in past 7 days,hours,1 if 7 or more hours; 0 if fewer; blank if missing,confirmed
 active,HINTS 6 2022,timesmoderateexercise,Days per week of moderate exercise,0 = none up to 7 = 7 days,1 if 5 or more days; 0 if fewer; blank if missing,confirmed
-weight,HINTS 6 2022,person_finwt0,Survey weight,positive number,kept as is,column exists; confirm it is the full-sample weight
+weight,HINTS 6 2022,person_finwt0,Final person-level weight,positive number,kept as is,confirmed
 age_group,PATH W6 adult,none,Set by dataset,none,adult for every row,confirmed
-frequent_social,PATH W6 adult,r06_ax0370,Hours spent on social media on an average weekday,1 to 9 categories; -1 = not asked (does not use social media),1 if code is 5 or higher; else 0; -1 counted as 0,cutoff is a placeholder; confirm code meanings
-social_code,PATH W6 adult,r06_ax0370,Hours spent on social media on an average weekday,1 to 9 categories; -1 = not asked,original code kept,confirm code meanings
-depressed,PATH W6 adult,r06_ax0161,Last time you had significant problems with feeling very trapped lonely sad or depressed,1 to 4; assumed 1 and 2 = within past 12 months; 4 = never,1 if code is 1 or 2; else 0,confirm code meanings
-enough_sleep,PATH W6 adult,r06_ax0162,Last time you had significant problems with sleep trouble,1 to 4; assumed 1 and 2 = within past 12 months,0 if code is 1 or 2; 1 if code is 3 or 4; blank if missing,proxy measure; confirm code meanings
+age,PATH W6 adult,r06r_a_agecat6,Age range at the time of interview (6 levels),1 = 18 to 24; 2 = 25 to 34; 3 = 35 to 44; 4 = 45 to 54; 5 = 55 to 64; 6 = 65 or more,code kept as is,confirmed
+sex,PATH W6 adult,r06r_a_sex,Wave 6 adult gender (derived),1 = male; 2 = female,1 to male; 2 to female; blank if missing,confirmed
+frequent_social,PATH W6 adult,r06_ax0370,Hours spent on social media on an average weekday,1 = none; 2 = half hour or less; 3 = about 1 hour; 4 = about 2 hours; 5 = about 3 hours; 6 = about 4 hours; 7 = about 5 hours; 8 = about 6 hours; 9 = 7 hours or more; -1 = inapplicable (does not use social media),1 if code is 5 or higher (about 3 hours or more); else 0; -1 counted as 0,confirmed
+social_code,PATH W6 adult,r06_ax0370,Hours spent on social media on an average weekday,same codes as above,original code kept,confirmed
+depressed,PATH W6 adult,r06_ax0161,Last time you had significant problems with feeling very trapped lonely sad or depressed,1 = past month; 2 = 2 to 12 months ago; 3 = over a year ago; 4 = never,1 if code is 1 or 2 (past 12 months); else 0,confirmed
+enough_sleep,PATH W6 adult,r06_ax0162,Last time you had significant problems with sleep trouble,1 = past month; 2 = 2 to 12 months ago; 3 = over a year ago; 4 = never,0 if code is 1 or 2; 1 if code is 3 or 4; blank if missing,confirmed; proxy measure
 active,PATH W6 adult,none,No physical activity question used,none,blank for every row,not available
-age,PATH W6 adult,to look up,Age range,to look up,not yet included,to do
-sex,PATH W6 adult,to look up,Sex,to look up,not yet included,to do
 weight,PATH W6 adult,r06_a_s04wgt,Single-wave weight for Wave 4 Cohort (file 6221),positive number,joined on personid; kept as is,confirmed
 age_group,PATH W6 youth,none,Set by dataset,none,teen for every row,confirmed
-frequent_social,PATH W6 youth,r06_yx0370,Hours spent on social media on an average weekday,1 to 9 categories; -1 = not asked (does not use social media),1 if code is 5 or higher; else 0; -1 counted as 0,cutoff is a placeholder; confirm code meanings
-social_code,PATH W6 youth,r06_yx0370,Hours spent on social media on an average weekday,1 to 9 categories; -1 = not asked,original code kept,confirm code meanings
-depressed,PATH W6 youth,r06_yx0161,Last time you had significant problems with feeling very trapped lonely sad or depressed,1 to 4; assumed 1 and 2 = within past 12 months; 4 = never,1 if code is 1 or 2; else 0,confirm code meanings
-enough_sleep,PATH W6 youth,r06_yx0162,Last time you had significant problems with sleep trouble,1 to 4; assumed 1 and 2 = within past 12 months,0 if code is 1 or 2; 1 if code is 3 or 4; blank if missing,proxy measure; confirm code meanings
+age,PATH W6 youth,r06r_y_agecat2,Age range when interviewed (2 levels),1 = 12 to 14; 2 = 15 to 17,code kept as is,confirmed
+sex,PATH W6 youth,r06r_y_sex,Wave 6 youth gender (derived),1 = male; 2 = female,1 to male; 2 to female; blank if missing,confirmed
+frequent_social,PATH W6 youth,r06_yx0370,Hours spent on social media on an average weekday,1 = none; 2 = half hour or less; 3 = about 1 hour; 4 = about 2 hours; 5 = about 3 hours; 6 = about 4 hours; 7 = about 5 hours; 8 = about 6 hours; 9 = 7 hours or more; -1 = inapplicable (does not use social media),1 if code is 5 or higher (about 3 hours or more); else 0; -1 counted as 0,confirmed
+social_code,PATH W6 youth,r06_yx0370,Hours spent on social media on an average weekday,same codes as above,original code kept,confirmed
+depressed,PATH W6 youth,r06_yx0161,Last time you had significant problems with feeling very trapped lonely sad or depressed,1 = past month; 2 = 2 to 12 months ago; 3 = over a year ago; 4 = never,1 if code is 1 or 2 (past 12 months); else 0,confirmed
+enough_sleep,PATH W6 youth,r06_yx0162,Last time you had significant problems with sleep trouble,1 = past month; 2 = 2 to 12 months ago; 3 = over a year ago; 4 = never,0 if code is 1 or 2; 1 if code is 3 or 4; blank if missing,confirmed; proxy measure
 active,PATH W6 youth,none,No physical activity question used,none,blank for every row,not available
-age,PATH W6 youth,to look up,Age range,to look up,not yet included,to do
-sex,PATH W6 youth,to look up,Sex,to look up,not yet included,to do
 weight,PATH W6 youth,r06_y_s04wgt,Single-wave weight for Wave 4 Cohort (file 6222),positive number,joined on personid; kept as is,confirmed

@@ -1,4 +1,10 @@
-import pandas as pd
+import pandas as pd 
+
+# check raw data
+# loads each raw dataset (PATH adult, PATH youth, HINTS, YRBS) and prints its size
+# confirms the social media and mood columns exist in each one
+# prints each column's description and how many people answered it
+# need to run this first to make sure the downloads and file names are correct
 
 # YRBS names its columns by question number (q1, q2, ...).
 # Look these up in the 2023 YRBS user's guide and fill them in, for example "q26".
@@ -131,7 +137,7 @@ answered = [count_answers(path_adult, "R06_AX0370"),
             count_answers(yrbs, "q80"),
             count_answers(yrbs, "q26")]
 
-summary = pd.DataFrame({
+summary = pd.DataFrame({ 
     "dataset": datasets,
     "topic": topics,
     "column": columns,
