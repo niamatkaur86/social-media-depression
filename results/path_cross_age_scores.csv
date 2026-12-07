@@ -1,0 +1,5 @@
+direction,model,auc,pr_auc,pr_auc_baseline,n
+"train on youth, test on adult",logistic regression,0.7727160312419413,0.5929925809009013,0.353492653325606,29333
+"train on youth, test on adult",gradient boosting,0.772718889289784,0.5929923107817886,0.353492653325606,29333
+"train on adult, test on youth",logistic regression,0.783126261519139,0.6956537744561976,0.43506493506493504,5544
+"train on adult, test on youth",gradient boosting,0.783126261519139,0.6956537744561976,0.43506493506493504,5544
