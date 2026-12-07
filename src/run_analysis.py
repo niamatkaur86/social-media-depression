@@ -1,5 +1,9 @@
 import pandas as pd
-from models import run_logit
+from models import run_logit 
+import os
+
+# create the results folder if it does not exist yet
+os.makedirs("results", exist_ok=True)
 
 files = {"YRBS 2023 (teens)": "data/clean/yrbs_cleaned.csv",
          "HINTS 6 (adults)": "data/clean/hints6_cleaned.csv",
