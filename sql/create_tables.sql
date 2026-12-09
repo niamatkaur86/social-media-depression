@@ -74,4 +74,3 @@ CREATE TABLE variable_map (
     recoding_rule TEXT,
     status TEXT
 );
-

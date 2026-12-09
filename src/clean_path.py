@@ -4,7 +4,6 @@ import numpy as np
 # hours code that counts as high social media use (5 = about 3 hours or more)
 high_use_code = 5
 
-
 def clean_path(data_file, weight_file, prefix, weight_col, age_col, sex_col, group, out_file):
     # load raw dataset and its weight file
     df = pd.read_stata(data_file, convert_categoricals=False)
@@ -101,7 +100,6 @@ def clean_path(data_file, weight_file, prefix, weight_col, age_col, sex_col, gro
     # save cleaned dataset
     df.to_csv(out_file, index=False)
     print("\nPATH", group, "cleaning complete!")
-
 
 # clean adult file
 clean_path("data/raw/36498-6001-Data.dta", "data/raw/36498-6221-Data.dta",
