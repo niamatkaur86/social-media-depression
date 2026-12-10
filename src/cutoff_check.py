@@ -6,12 +6,14 @@
 import os
 import pandas as pd
 from models import run_logit
+from db import load_dataset
 
 # make the results folder if it is missing
 os.makedirs("results", exist_ok=True)
 
-files = {"PATH youth": "data/clean/path_youth_cleaned.csv",
-         "PATH adult": "data/clean/path_adult_cleaned.csv"}
+# survey name in the results, and its name in the database
+files = {"PATH youth": "path_youth",
+         "PATH adult": "path_adult"}
 
 # hrs codes to try as the cutoff, w/ a label for each
 # code 4 = about 2 hrs, 5 = about 3 hrs (our main cutoff), 6 = about 4 hrs
@@ -23,7 +25,8 @@ predictors = ["frequent_social", "female", "age", "enough_sleep"]
 all_results = []
 
 for name in files:
-    df = pd.read_csv(files[name])
+    # load the survey from the database
+    df = load_dataset(files[name])
 
     # turn sex into a number (1 = female, 0 = male)
     df["female"] = None
@@ -61,3 +64,4 @@ for i in range(len(results)):
     print(row["dataset"], "|", row["cutoff"], "|", round(row["percent_high_use"], 1),
           "% high use | odds ratio", round(row["odds_ratio"], 2),
           "(", round(row["ci_low"], 2), "to", round(row["ci_high"], 2), ") | n =", row["n"])
+
