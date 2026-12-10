@@ -28,6 +28,9 @@ results = results[results["variable"] == "frequent_social"]
 models = ["1 social media only", "2 plus sex and age", "3 plus sleep"]
 colors = [blue, orange, green]
 
+# names shown in the legend
+names = ["Model 1: social media only", "Model 2: plus sex and age", "Model 3: plus sleep"]
+
 plt.figure(figsize=(8, 5))
 
 for i in range(3):
@@ -37,14 +40,23 @@ for i in range(3):
         row = data[data["dataset"] == datasets[j]].iloc[0]
         y = j + (i - 1) * 0.22
         plt.plot([row["ci_low"], row["ci_high"]], [y, y], color=colors[i])
-        plt.plot(row["odds_ratio"], y, "o", color=colors[i])
 
+        # label only the first dot of each model so the legend has one entry per model
+        if j == 0:
+            plt.plot(row["odds_ratio"], y, "o", color=colors[i], label=names[i])
+        else:
+            plt.plot(row["odds_ratio"], y, "o", color=colors[i])
+
+# dashed line at 1 means no difference between the two groups
 plt.axvline(1, color="gray", linestyle="--")
+plt.text(1.01, -0.45, "no difference", color="gray")
+
 plt.yticks(range(4), labels)
 plt.ylim(3.7, -0.6)
 plt.xlabel("Odds ratio (95% confidence interval)")
 plt.title("Frequent social media use and odds of reporting depression")
 plt.grid(axis="x")
+plt.legend(loc="lower right")
 plt.tight_layout()
 plt.savefig("results/figures/odds_ratios.png")
 plt.close()
@@ -66,13 +78,17 @@ plt.bar([i - 0.2 for i in range(4)], less, 0.36, color=blue, label="Less frequen
 plt.bar([i + 0.2 for i in range(4)], more, 0.36, color=orange, label="Frequent or high users")
 
 for i in range(4):
-    plt.text(i - 0.2, less[i] + 1, f"{less[i]:.1f}%", ha="center")
-    plt.text(i + 0.2, more[i] + 1, f"{more[i]:.1f}%", ha="center")
+    plt.text(i - 0.2, less[i] + 1, str(round(less[i], 1)) + "%", ha="center")
+    plt.text(i + 0.2, more[i] + 1, str(round(more[i], 1)) + "%", ha="center")
 
 plt.xticks(range(4), labels)
+
+# extra room at the top so the legend does not cover a label
+plt.ylim(0, 62)
+
 plt.ylabel("Percent reporting depression (unweighted)")
 plt.title("Depression by social media use in each dataset")
-plt.legend()
+plt.legend(loc="upper right")
 plt.tight_layout()
 plt.savefig("results/figures/depression_by_social_media.png")
 plt.close()
@@ -83,6 +99,7 @@ plt.close()
 youth = pd.read_csv(files["PATH Youth"])
 adult = pd.read_csv(files["PATH Adult"])
 
+# people who do not use social media (-1) are counted as none (1)
 youth["social_code"] = youth["social_code"].replace(-1, 1)
 adult["social_code"] = adult["social_code"].replace(-1, 1)
 
@@ -114,6 +131,9 @@ scores = pd.read_csv("results/prediction_scores.csv")
 models = ["logistic regression", "gradient boosting"]
 colors = [blue, orange]
 
+# names shown in the legend
+names = ["Logistic regression", "Gradient boosting"]
+
 plt.figure(figsize=(8, 5))
 
 for i in range(2):
@@ -122,17 +142,27 @@ for i in range(2):
     for j in range(4):
         row = data[data["dataset"] == datasets[j]].iloc[0]
         y = j + (i - 0.5) * 0.24
-        plt.plot(row["auc"], y, "o", color=colors[i])
+
+        # label only the first dot of each model so the legend has one entry per model
+        if j == 0:
+            plt.plot(row["auc"], y, "o", color=colors[i], label=names[i])
+        else:
+            plt.plot(row["auc"], y, "o", color=colors[i])
+
         plt.text(row["auc"] + 0.008, y, round(row["auc"], 2))
 
+# dashed line at 0.5 means random guessing
 plt.axvline(0.5, color="gray", linestyle="--")
+plt.text(0.505, -0.45, "random guessing", color="gray")
+
 plt.yticks(range(4), labels)
 plt.ylim(3.7, -0.6)
 plt.xlim(0.45, 1.0)
 plt.xlabel("AUC from 5-fold cross-validation")
 plt.title("How well the models predict depression")
+plt.legend(loc="lower right")
 plt.tight_layout()
 plt.savefig("results/figures/prediction_scores.png")
 plt.close()
 
-print("Charts saved!")
+print("Charts saved! Check the results folder for graphs.")
