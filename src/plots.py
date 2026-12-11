@@ -19,7 +19,6 @@ files = {
 datasets = ["YRBS 2023 (teens)", "PATH youth", "PATH adult", "HINTS 6 (adults)"]
 labels = list(files.keys())
 
-
 # Chart 1: Odds ratios
 
 results = pd.read_csv("results/odds_ratios.csv")
@@ -61,7 +60,6 @@ plt.tight_layout()
 plt.savefig("results/figures/odds_ratios.png")
 plt.close()
 
-
 # Chart 2: Depression by social media use
 
 less = []
@@ -93,7 +91,6 @@ plt.tight_layout()
 plt.savefig("results/figures/depression_by_social_media.png")
 plt.close()
 
-
 # Chart 3: Depression by hours of use
 
 youth = pd.read_csv(files["PATH Youth"])
@@ -123,7 +120,6 @@ plt.tight_layout()
 plt.savefig("results/figures/path_hours.png")
 plt.close()
 
-
 # Chart 4: Prediction scores
 
 scores = pd.read_csv("results/prediction_scores.csv")
@@ -142,7 +138,6 @@ for i in range(2):
     for j in range(4):
         row = data[data["dataset"] == datasets[j]].iloc[0]
         y = j + (i - 0.5) * 0.24
-
         # label only the first dot of each model so the legend has one entry per model
         if j == 0:
             plt.plot(row["auc"], y, "o", color=colors[i], label=names[i])

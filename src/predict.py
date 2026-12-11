@@ -10,7 +10,6 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.metrics import roc_auc_score, average_precision_score
 from sklearn.ensemble import GradientBoostingClassifier
 
-
 # returns the two models we compare
 def make_models():
     models = {}
@@ -18,7 +17,6 @@ def make_models():
     models["gradient boosting"] = GradientBoostingClassifier(n_estimators=100, max_depth=3,
                                                              learning_rate=0.1, random_state=42)
     return models
-
 
 # keeps the feature columns and the outcome, with no missing values
 def prepare_data(df, features):
@@ -35,7 +33,6 @@ def prepare_data(df, features):
     X = data[features].astype(float)
     y = data["depressed"].astype(int)
     return X, y
-
 
 # scores each model with 5-fold cross-validation
 def score_models(df, features):
@@ -65,7 +62,6 @@ def score_models(df, features):
     table["n"] = len(y)
     return table
 
-
 # reports how much each feature matters in each model
 def feature_importance(df, features):
     X, y = prepare_data(df, features)
@@ -84,7 +80,6 @@ def feature_importance(df, features):
                           "logistic_odds_ratio": odds_ratios,
                           "boosting_importance": boost.feature_importances_})
     return table
-
 
 # trains on one dataset and tests on another
 def train_and_test(train_df, test_df, features):

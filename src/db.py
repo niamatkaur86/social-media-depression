@@ -6,14 +6,12 @@ import getpass
 import pandas as pd
 import psycopg2
 
-
 # connects to the project database
 # uses your computer's username, so no name or password is saved in the code
 def get_connection():
     conn = psycopg2.connect(dbname="social_media_depression", user=getpass.getuser(),
                             host="localhost", port=5432)
     return conn
-
 
 # loads one survey from the database into a table
 # name is yrbs, hints, path_youth, or path_adult

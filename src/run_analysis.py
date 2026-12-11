@@ -52,5 +52,3 @@ for i in range(len(main)):
     print(row["dataset"], "|", row["model"], "| odds ratio",
           round(row["odds_ratio"], 2), "(", round(row["ci_low"], 2), "to",
           round(row["ci_high"], 2), ") | n =", row["n"])
-
-

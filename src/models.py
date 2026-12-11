@@ -2,7 +2,6 @@ import pandas as pd
 import numpy as np
 import statsmodels.api as sm
 
-
 # runs a weighted logistic regression of depressed on the given predictors
 # and returns a table of odds ratios
 def run_logit(df, predictors):

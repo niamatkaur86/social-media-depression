@@ -90,5 +90,3 @@ for i in range(len(cross)):
     print(row["direction"], "|", row["model"], "| AUC", round(row["auc"], 3),
           "| PR-AUC", round(row["pr_auc"], 3),
           "| PR-AUC baseline", round(row["pr_auc_baseline"], 3), "| n =", row["n"])
-
-

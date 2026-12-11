@@ -1,10 +1,5 @@
-# 📱 Social Media Use and Depression: Teens vs. Adults
 
-![Python](https://img.shields.io/badge/Python-3.9+-blue)
-![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-336791)
-![Course](https://img.shields.io/badge/CS%20210-Fall%202026-orange)
-![Surveys](https://img.shields.io/badge/Surveys-4-brightgreen)
-![Respondents](https://img.shields.io/badge/Respondents-55%2C932-purple)
+# 📱 Social Media Use and Depression: Teens vs. Adults
 
 ## 👋 Hi!
 
@@ -25,15 +20,6 @@ analysis on each, and compared the results side by side.
 > This project shows **associations** in survey data. It does not show
 > that social media causes depression, and nothing here is medical advice.
 
-## 🔎 What we found (summary)
-
--  People who use social media more report depression more often, in
- **both** teens and adults.
--  When teens and adults answer the **same questions** (PATH Study), the
- link is about the same size for heavy use.
--  **Sleep** and **sex** are stronger predictors of depression than
- social media use.
-
 ## 📊 The datasets
 
 | Dataset | Who | Rows after cleaning |
@@ -48,8 +34,8 @@ analysis on each, and compared the results side by side.
 > its source using the table below. To save time, the YRBS and HINTS files
 > are also in our
 > [Google Drive folder](https://drive.google.com/drive/folders/1UIBH5ANO4JqSfxn5ncjIHiw2rPsUaWaf?usp=sharing),(Rutgers email access only)
-> including the YRBS file already converted to CSV. The PATH files cannot
-> be shared under the ICPSR terms of use, so those come from ICPSR. It's free.
+> The PATH files cannot be shared under the ICPSR
+> terms of use, so those come from ICPSR. It's free.
 
 ### Where to get the files (alternative to Google Drive link)
 
@@ -66,12 +52,9 @@ Put the files in `data/raw/` with these exact names.
 
 > [!TIP]
 > **About the YRBS file.** The CDC provides it as an Access file (`.mdb`),
-> which has to be converted to CSV before cleaning. You have two choices:
->
-> - **Convert it yourself.** Put `XXH2023_YRBS_Data.mdb` in `data/raw/` and
->   run `python3 src/convert_yrbs.py`. This creates `data/raw/yrbs2023.csv`.
-> - **Skip the conversion.** Download `yrbs2023.csv` from the Google Drive
->   folder and put it in `data/raw/`.
+> which has to be converted to CSV before cleaning.
+> Put `XXH2023_YRBS_Data.mdb` in `data/raw/` and
+> run `python3 src/convert_yrbs.py`. This creates `data/raw/yrbs2023.csv`.
 
 ## 🗂️ What's in this repo
 
@@ -117,6 +100,8 @@ createdb social_media_depression
 > [!TIP]
 > On a Mac, if `createdb` is not found, use the full path:
 > `/Applications/Postgres.app/Contents/Versions/latest/bin/createdb social_media_depression`
+>
+> If it says the database already exists, that is fine. Move on to the next step.
 
 **5️⃣ Add the data**
 
@@ -126,14 +111,9 @@ mkdir -p data/raw data/clean
 
 Then put the raw files in `data/raw/`.
 
-> [!NOTE]
-> **No username or password is stored in the code.** The scripts connect
-> to `localhost` on port 5432 with the username you are logged in as. If
-> your setup is different, change `get_connection()` in `src/db.py`.
-
 ## ▶️ How to run
 
-Run these **in order**.
+Run these **in order**. Each step needs the one before it.
 
 ### 🧹 Step 1. Clean the data
 
@@ -144,8 +124,10 @@ python3 src/clean_hints.py
 python3 src/clean_path.py
 ```
 
-Skip the first line if you downloaded `yrbs2023.csv` from the Google Drive
-folder.
+Each script prints `rows before` and `rows after`. The cleaned files should
+have 15,075 (YRBS), 5,873 (HINTS), 29,418 (PATH adult), and 5,566 (PATH
+youth) rows. `clean_hints.py` prints a `UnicodeWarning` about text
+encoding, which is harmless.
 
 ### 🗄️ Step 2. Load the database
 
@@ -174,6 +156,9 @@ python3 src/cutoff_check.py
 python3 src/plots.py
 ```
 
+`run_prediction.py` takes a minute or two. `run_analysis.py` should start
+with `results saved to database: 44 rows`.
+
 > [!TIP]
 > **Where are the charts?** `plots.py` does not open any windows. It saves
 > the charts as images in `results/figures/` and prints `Charts saved!`
@@ -181,9 +166,18 @@ python3 src/plots.py
 
 ### 🔍 Step 4. Run the SQL queries
 
+Run this after Step 3, since the last query reads the regression results.
+
 ```
 psql social_media_depression -f sql/queries.sql
 ```
+
+> [!TIP]
+> On a Mac, if `psql` is not found, use the full path:
+> `/Applications/Postgres.app/Contents/Versions/latest/bin/psql social_media_depression -f sql/queries.sql`
+>
+> If the output stops at a `:` or `(END)`, press the space bar to see more
+> or `q` to move on.
 
 ### 💬 Bonus. Try the interactive estimate
 
@@ -242,17 +236,22 @@ shows.
 | `results/feature_importance.csv` | Feature importance for each survey |
 | `results/path_cross_age_scores.csv` | Train on one PATH age group, test on the other |
 | `results/cutoff_check.csv` | PATH odds ratios at each cutoff |
-| `results/figures/` | Charts |
+| `results/figures/odds_ratios.png` | Odds ratios with confidence intervals for each survey and model |
+| `results/figures/depression_by_social_media.png` | Percent depressed, frequent vs. less frequent users |
+| `results/figures/path_hours.png` | Depression by hours of use, PATH teens vs. adults |
+| `results/figures/prediction_scores.png` | AUC for each model on each survey |
 
 ## 🚑 Something not working?
 
 | Error | Fix |
 |---|---|
 | `No module named ...` | Run the install command in Setup step 2 |
+| `command not found: createdb` or `psql` | On a Mac, use the full path shown in the tips above |
 | `Connection refused` | PostgreSQL is not running. Start it. |
 | `database "social_media_depression" does not exist` | Run Setup step 4 |
 | `relation "respondents" does not exist` | Run `python3 src/load_db.py` |
 | `No such file or directory: data/raw/...` | A raw file is missing or named differently. Check the file names above. |
+| `KeyError: 'sex'` or another missing column | The cleaned files are out of date. Rerun Step 1, then Step 2. |
 
 ## 🙏 Thanks for stopping by!
 

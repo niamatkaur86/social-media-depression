@@ -13,7 +13,6 @@ cur = conn.cursor()
 sql = open("sql/create_tables.sql").read()
 cur.execute(sql)
 
-
 # loads one table of data into one database table
 def load_table(df, table):
     # turn missing values into None so they are stored as NULL
@@ -28,7 +27,6 @@ def load_table(df, table):
     rows = df.values.tolist()
     cur.executemany(query, rows)
     print(table, "loaded", len(rows), "rows")
-
 
 # info for each survey
 # id, name, full name, source, year, age group, raw rows, cleaned file
@@ -58,7 +56,6 @@ for s in surveys:
     df["dataset_id"] = s[0]
     load_table(df, "respondents")
 
-
 # finds the survey id for a dataset name in the variable map
 def find_dataset_id(text):
     text = str(text).lower()
@@ -71,7 +68,6 @@ def find_dataset_id(text):
     if "adult" in text:
         return 4
     return None
-
 
 # load the variable map
 vmap = pd.read_csv("docs/variable_map.csv")

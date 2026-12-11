@@ -1,5 +1,5 @@
 # interactive estimate
-# goal: ask the user a few questions and show what % of similar survey
+# asking the user a few questions and show what % of similar survey
 # respondents reported depression
 # uses PATH youth and adult data since both ask the same questions
 # shows survey patterns only, not a medical assessment
@@ -9,7 +9,6 @@ from sklearn.linear_model import LogisticRegression
 from predict import prepare_data
 
 features = ["frequent_social", "female", "age", "enough_sleep"]
-
 
 # keep asking until we get a whole number in the allowed range
 def ask_number(question, lowest, highest):
@@ -21,7 +20,6 @@ def ask_number(question, lowest, highest):
                 return number
         print("Please enter a number from", lowest, "to", highest)
 
-
 # keep asking until we get one of the allowed choices
 def ask_choice(question, choices):
     while True:
@@ -29,7 +27,6 @@ def ask_choice(question, choices):
         if answer in choices:
             return answer
         print("Please type one of these:", ", ".join(choices))
-
 
 # convert age in yrs to the PATH age range code
 # youth: 1 = 12-14, 2 = 15-17
@@ -51,7 +48,6 @@ def age_to_code(age):
         return 5
     else:
         return 6
-
 
 # tell the user what this tool is and is not
 print("Social media use and depression: survey-based estimate")

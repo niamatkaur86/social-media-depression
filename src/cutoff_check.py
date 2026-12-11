@@ -1,5 +1,5 @@
 # cutoff check
-# goal: see if our PATH results change when "high social media use" is defined differently
+# want to see if our PATH results change when "high social media use" is defined differently
 # main analysis uses about 3+ hrs/day, here we also try 2+ and 4+ hrs
 # if the odds ratios stay above 1 for every cutoff, the result does not depend on our choice
 
@@ -64,4 +64,3 @@ for i in range(len(results)):
     print(row["dataset"], "|", row["cutoff"], "|", round(row["percent_high_use"], 1),
           "% high use | odds ratio", round(row["odds_ratio"], 2),
           "(", round(row["ci_low"], 2), "to", round(row["ci_high"], 2), ") | n =", row["n"])
-

@@ -8,7 +8,6 @@ db = AccessParser("data/raw/XXH2023_YRBS_Data.mdb")
 print(list(db.catalog))
 
 # read the table and save it as a csv
-# replace TABLENAME with the name printed above (not one starting with MSys)
 table = db.parse_table("XXHq")
 yrbs = pd.DataFrame(table)
 
